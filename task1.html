@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 1 - Real Time Form Validation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 2px solid #ccc;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .valid {
+            border-color: green;
+        }
+
+        .invalid {
+            border-color: red;
+        }
+
+        .error {
+            font-size: 12px;
+            color: red;
+            margin-top: 4px;
+            height: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <div class="field">
+        <input type="text" id="name" placeholder="Name">
+        <div class="error" id="nameError"></div>
+    </div>
+
+    <div class="field">
+        <input type="text" id="email" placeholder="Email">
+        <div class="error" id="emailError"></div>
+    </div>
+
+    <div class="field">
+        <input type="password" id="password" placeholder="Password">
+        <div class="error" id="passwordError"></div>
+    </div>
+
+    <div class="field">
+        <input type="password" id="confirm" placeholder="Confirm Password">
+        <div class="error" id="confirmError"></div>
+    </div>
+
+    <div class="field">
+        <input type="number" id="age" placeholder="Age">
+        <div class="error" id="ageError"></div>
+    </div>
+
+    <button id="submitBtn" disabled>Submit</button>
+</div>
+
+<script>
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const confirmInput = document.getElementById("confirm");
+    const ageInput = document.getElementById("age");
+    const submitBtn = document.getElementById("submitBtn");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const confirmError = document.getElementById("confirmError");
+    const ageError = document.getElementById("ageError");
+
+    function validateName() {
+        if (nameInput.value.trim().length >= 3) {
+            nameInput.className = "valid";
+            nameError.textContent = "";
+            return true;
+        } else {
+            nameInput.className = "invalid";
+            nameError.textContent = "Minimum 3 characters required";
+            return false;
+        }
+    }
+
+    function validateEmail() {
+        const value = emailInput.value.trim();
+        if (value.includes("@") && value.includes(".")) {
+            emailInput.className = "valid";
+            emailError.textContent = "";
+            return true;
+        } else {
+            emailInput.className = "invalid";
+            emailError.textContent = "Email must contain @ and .";
+            return false;
+        }
+    }
+
+    function validatePassword() {
+        const regex = /[0-9]/;
+        if (passwordInput.value.length >= 6 && regex.test(passwordInput.value)) {
+            passwordInput.className = "valid";
+            passwordError.textContent = "";
+            return true;
+        } else {
+            passwordInput.className = "invalid";
+            passwordError.textContent = "Min 6 characters & at least 1 number";
+            return false;
+        }
+    }
+
+    function validateConfirm() {
+        if (confirmInput.value === passwordInput.value && confirmInput.value !== "") {
+            confirmInput.className = "valid";
+            confirmError.textContent = "";
+            return true;
+        } else {
+            confirmInput.className = "invalid";
+            confirmError.textContent = "Passwords do not match";
+            return false;
+        }
+    }
+
+    function validateAge() {
+        const age = parseInt(ageInput.value);
+        if (age >= 18 && age <= 60) {
+            ageInput.className = "valid";
+            ageError.textContent = "";
+            return true;
+        } else {
+            ageInput.className = "invalid";
+            ageError.textContent = "Age must be between 18 and 60";
+            return false;
+        }
+    }
+
+    function checkForm() {
+        const isValid =
+            validateName() &&
+            validateEmail() &&
+            validatePassword() &&
+            validateConfirm() &&
+            validateAge();
+
+        submitBtn.disabled = !isValid;
+    }
+
+    nameInput.addEventListener("input", checkForm);
+    emailInput.addEventListener("input", checkForm);
+    passwordInput.addEventListener("input", checkForm);
+    confirmInput.addEventListener("input", checkForm);
+    ageInput.addEventListener("input", checkForm);
+
+    submitBtn.addEventListener("click", function() {
+        alert("Form Submitted Successfully!");
+    });
+</script>
+
+</body>
+</html>

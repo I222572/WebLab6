@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 5 - Counter Application</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 30px;
+        }
+
+        .buttons button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Counter Application</h2>
+
+    <!-- Display Area -->
+    <h1 id="count">0</h1>
+
+    <!-- Buttons -->
+    <div class="buttons">
+        <button id="increment">Increment</button>
+        <button id="decrement">Decrement</button>
+        <button id="reset">Reset</button>
+    </div>
+
+    <script>
+        let count = 0;
+
+        const display = document.getElementById("count");
+        const incrementBtn = document.getElementById("increment");
+        const decrementBtn = document.getElementById("decrement");
+        const resetBtn = document.getElementById("reset");
+
+        incrementBtn.addEventListener("click", function() {
+            count++;
+            display.textContent = count;
+        });
+
+        decrementBtn.addEventListener("click", function() {
+            count--;
+            display.textContent = count;
+        });
+
+        resetBtn.addEventListener("click", function() {
+            count = 0;
+            display.textContent = count;
+        });
+    </script>
+
+</body>
+</html>
